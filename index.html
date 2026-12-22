@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="description" content="5세 어린이의 결벽증 및 완벽주의 완화를 돕는 4주(12회기) 수채화 동화 애니메이션 기반 인지행동치료(CBT) 인터랙티브 웹 프로그램 — 아기 수달 몽이의 괜찮아 숲" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="아기 수달 몽이의 괜찮아 숲 — 4주 동화 CBT 프로그램" />
+<meta property="og:description" content="오르골 사운드, 부모님 목소리 녹음, 터치 놀이로 만나는 5세 어린이 마음 돌봄 4주 모험" />
+<meta property="og:url" content="https://fresh1567.github.io/mongi-okay-forest/" />
+<meta property="og:image" content="https://fresh1567.github.io/mongi-okay-forest/assets/bg-cover.jpg" />
+<link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+<title>아기 수달 몽이의 괜찮아 숲 — 4주 동화 CBT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Jua&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- 상단 떠 있는 오디오/부모님 바 -->
+  <header class="topbar" aria-label="상단 메뉴">
+    <button type="button" class="brand-btn" id="home-btn" aria-label="처음 화면으로">
+      <img src="./assets/favicon.svg" alt="" width="34" height="34" />
+      <span>몽이의 괜찮아 숲</span>
+    </button>
+    <div class="topbar-actions">
+      <button type="button" class="icon-pill" id="bgm-btn" aria-pressed="true" title="오르골 배경음">
+        <span aria-hidden="true">🎵</span><span class="lbl">오르골</span>
+      </button>
+      <button type="button" class="icon-pill" id="sfx-btn" aria-pressed="true" title="효과음">
+        <span aria-hidden="true">🔔</span><span class="lbl">효과음</span>
+      </button>
+      <button type="button" class="icon-pill" id="voice-btn" aria-pressed="true" title="내레이션 목소리">
+        <span aria-hidden="true">🗣️</span><span class="lbl">목소리</span>
+      </button>
+      <button type="button" class="icon-pill parent-pill" id="parent-btn">
+        <span aria-hidden="true">💛</span><span class="lbl">부모님 가이드</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 1. 홈 화면 (표지 + 4주 12회기 모험 지도 + 스티커북) -->
+  <main id="home-view" class="view active">
+    <section class="hero-stage" style="background-image:url('./assets/bg-cover.jpg')">
+      <div class="hero-glow"></div>
+      <div class="ambient-layer" id="hero-particles" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-otter" id="hero-otter" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <div class="hero-chip">5세 마음 돌봄 · 4주 12회기 동화 놀이</div>
+          <h1>아기 수달 몽이의<br>괜찮아 숲</h1>
+          <p>조금 삐뚤어도, 조금 묻어도 괜찮아!<br>오르골 소리와 터치 놀이로 만나는 4주 인지행동치료 동화</p>
+          <div class="hero-cta">
+            <button type="button" class="btn-primary btn-lg" id="start-next-btn">모험 시작하기 ✨</button>
+            <button type="button" class="btn-soft btn-lg" id="open-stickers-btn">내 스티커 (<span id="sticker-count-top">0</span>/12)</button>
+          </div>
+          <p class="hero-note">※ 가정에서 놀이처럼 활용하는 보조용 동화 프로그램입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="map-wrap" aria-label="4주 모험 지도">
+      <div class="section-head">
+        <h2>4주 모험 지도</h2>
+        <p>주 3회, 회기당 5~7분씩 아이가 편안한 속도로 천천히 눌러 보세요.</p>
+      </div>
+      <div id="weeks-grid" class="weeks-grid"></div>
+    </section>
+
+    <section class="sticker-wrap" id="stickers-sec" aria-label="칭찬 스티커 판">
+      <div class="section-head">
+        <h2>용감한 수달 스티커 판</h2>
+        <p>회기를 마칠 때마다 반짝 스티커가 채워져요. (<strong id="sticker-count">0</strong> / 12 모음)</p>
+      </div>
+      <div class="sticker-board" id="sticker-board"></div>
+    </section>
+
+    <footer class="home-footer">
+      <p>아기 수달 몽이의 괜찮아 숲 · 모든 진행 기록과 부모님 목소리 녹음은 이 기기의 브라우저 안에만 안전하게 저장됩니다.</p>
+    </footer>
+  </main>
+
+  <!-- 2. 동화 플레이어 화면 -->
+  <section id="story-view" class="view" aria-label="동화 플레이어">
+    <div class="story-bg" id="story-bg"></div>
+    <div class="story-veil"></div>
+    <div class="ambient-layer" id="story-particles" aria-hidden="true"></div>
+
+    <div class="story-shell">
+      <div class="story-hud">
+        <button type="button" class="hud-back" id="back-home-btn">← 지도로</button>
+        <div class="hud-title">
+          <span class="hud-tag" id="hud-tag">1-1</span>
+          <strong id="hud-name">깨끗해야 안심되는 몽이</strong>
+        </div>
+        <div class="hud-progress" id="hud-progress" aria-label="장면 진행률"></div>
+      </div>
+
+      <!-- 중앙 무대: 몽이 캐릭터 + 인터랙티브 활동 -->
+      <div class="story-stage">
+        <div class="stage-otter-wrap" id="stage-otter-wrap">
+          <div class="stage-otter" id="stage-otter" aria-label="아기 수달 몽이"></div>
+          <div class="mood-bubble" id="mood-bubble" aria-hidden="true"></div>
+        </div>
+        <div class="activity-panel" id="activity-panel" hidden></div>
+      </div>
+
+      <!-- 하단 동화 자막 & 오디오/부모 녹음 컨트롤 -->
+      <div class="dialogue-card">
+        <div class="dialogue-top">
+          <span class="speaker">아기 수달 몽이</span>
+          <div class="voice-tools">
+            <button type="button" class="mini-btn" id="replay-voice-btn">🔊 다시 듣기</button>
+            <button type="button" class="mini-btn rec-btn" id="record-voice-btn">🎙️ 부모 목소리 녹음</button>
+            <button type="button" class="mini-btn" id="del-voice-btn" hidden>🗑️</button>
+            <span class="voice-badge" id="voice-badge" hidden>부모님 목소리</span>
+          </div>
+        </div>
+        <p class="dialogue-text" id="dialogue-text"></p>
+        <div class="dialogue-nav">
+          <button type="button" class="btn-soft" id="prev-step-btn">← 이전</button>
+          <span class="step-indicator" id="step-indicator">1 / 5</span>
+          <button type="button" class="btn-primary" id="next-step-btn">다음 →</button>
+        </div>
+        <div class="parent-tip-inline" id="parent-tip-inline"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 스티커 축하 모달 -->
+  <div class="modal-backdrop" id="reward-modal" role="dialog" aria-modal="true" aria-labelledby="reward-title">
+    <div class="modal-card reward-card">
+      <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+      <div class="reward-emoji" id="reward-emoji">💧</div>
+      <h2 id="reward-title">스티커를 받았어요!</h2>
+      <p id="reward-desc">용감한 친구 덕분에 몽이가 활짝 웃어요!</p>
+      <div class="reward-actions">
+        <button type="button" class="btn-soft" id="reward-home-btn">지도로 가기</button>
+        <button type="button" class="btn-primary" id="reward-next-btn">다음 이야기로 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. 부모님 가이드 모달 -->
+  <div class="modal-backdrop" id="parent-modal" role="dialog" aria-modal="true" aria-labelledby="parent-title">
+    <div class="modal-card parent-card">
+      <div class="modal-head">
+        <h2 id="parent-title">💛 부모님 가이드</h2>
+        <button type="button" class="close-btn" id="close-parent-btn">닫기</button>
+      </div>
+      <div class="parent-body" id="parent-body"></div>
+      <div class="parent-foot">
+        <button type="button" class="mini-btn danger" id="reset-progress-btn">스티커·진행 초기화</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./audio.js"></script>
+  <script src="./curriculum.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
